@@ -150,10 +150,9 @@ def _apply_region_encoding_profile(
         return
     if profile != PcbRegionEncodingProfile.LEAN:
         raise ValueError(f"Unsupported Region encoding profile: {profile!r}")
-    if explicit_v7_layer_token is not None or layer_ref.legacy_layer is None:
-        region.v7_layer = layer_text
+    # Native footprint regions always carry V7_LAYER.
+    region.v7_layer = layer_text
     if region.cavity_height or semantic_kind == PcbRegionKind.CAVITY_DEFINITION:
-        region.v7_layer = layer_text
         region.properties["NAME"] = ""
         region.properties["ARCRESOLUTION"] = "0.5mil"
         region.properties["CAVITYHEIGHT"] = format_mil_value(cavity_height_mils)
